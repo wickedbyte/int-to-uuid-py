@@ -32,3 +32,6 @@ coverage.xml
 
 # uv
 uv.lock
+
+# AI
+/.remember
