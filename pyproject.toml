@@ -1,0 +1,56 @@
+[project]
+name = "int-to-uuid"
+version = "1.0.0"
+description = "Bidirectional integer-to-UUID encoder using RFC 9562 Version 8"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "xxhash>=3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/wickedbyte/int-to-uuid-py"
+Repository = "https://github.com/wickedbyte/int-to-uuid-py"
+Specification = "https://github.com/wickedbyte/int-to-uuid-spec"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/int_to_uuid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "TCH",  # flake8-type-checking
+    "RUF",  # ruff-specific rules
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+    "ruff>=0.8",
+]
